@@ -1,0 +1,5 @@
+{
+  "currency": "UAH",
+  "day_rate": { "from": "07:00", "to": "23:00", "price_per_kwh": 4.32 },
+  "night_rate": { "from": "23:00", "to": "07:00", "price_per_kwh": 2.16 }
+}
