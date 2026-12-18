@@ -1,0 +1,14 @@
+CREATE TABLE devices (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    mac_address VARCHAR(17) UNIQUE NOT NULL,
+    protocol ENUM('MQTT', 'HTTP') DEFAULT 'MQTT'
+);
+
+CREATE TABLE telemetry (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    device_id INT NOT NULL,
+    power_watts DECIMAL(8,2) NOT NULL,
+    recorded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (device_id) REFERENCES devices(id)
+);
